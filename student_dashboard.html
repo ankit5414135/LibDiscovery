@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Dashboard – LibDiscovery</title>
+  <link rel="stylesheet" href="assets/css/common.css"/>
+  <link rel="stylesheet" href="assets/css/dashboard.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="dark-mode" id="body">
+
+<div class="dashboard-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-icon"><i class="fas fa-book-open"></i></div>
+      <span>LibDiscovery</span>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar" id="avatarInitial">S</div>
+      <div class="user-info">
+        <div class="user-name" id="sidebarName">Student</div>
+        <div class="user-role" id="sidebarRoll">CSE – Sem 4</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Library</div>
+      <a class="sidebar-link active" onclick="showSection('home')"><i class="fas fa-home"></i> Dashboard</a>
+      <a class="sidebar-link" onclick="showSection('search')"><i class="fas fa-search"></i> Search Books</a>
+      <a class="sidebar-link" onclick="showSection('borrowed')"><i class="fas fa-book-reader"></i> My Books <span class="sidebar-badge" id="borrowBadge">0</span></a>
+      <a class="sidebar-link" onclick="showSection('reserved')"><i class="fas fa-clock"></i> Reservations</a>
+      <a class="sidebar-link" onclick="showSection('recommendations')"><i class="fas fa-project-diagram"></i> Recommendations</a>
+      <a class="sidebar-link" onclick="showSection('favorites')"><i class="fas fa-heart"></i> Favourites</a>
+      <div class="nav-section-label">Account</div>
+      <a class="sidebar-link" onclick="showSection('history')"><i class="fas fa-history"></i> History</a>
+      <a class="sidebar-link" onclick="showSection('profile')"><i class="fas fa-user"></i> Profile</a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="sidebar-action-btn" onclick="toggleTheme()"><i class="fas fa-moon" id="themeIcon"></i></button>
+      <button class="sidebar-action-btn logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="topbar-btn" onclick="document.getElementById('sidebar').classList.toggle('open')"><i class="fas fa-bars"></i></button>
+        <div class="page-title" id="pageTitle">Dashboard</div>
+      </div>
+      <div class="topbar-right">
+        <div class="ds-chip"><i class="fas fa-project-diagram"></i> Graph BFS Recommendations</div>
+        <div class="topbar-btn" title="Notifications"><i class="fas fa-bell"></i></div>
+        <div class="topbar-btn" onclick="logout()" title="Logout"><i class="fas fa-sign-out-alt"></i></div>
+      </div>
+    </header>
+    <div class="page-body" id="pageBody"></div>
+  </div>
+</div>
+
+<!-- CONFIRM MODAL (Borrow/Reserve/Return) -->
+<div class="modal-overlay hidden" id="confirmModal">
+  <div class="modal" style="max-width:420px">
+    <div class="modal-header">
+      <h3 id="confirmTitle">Confirm Action</h3>
+      <button class="modal-close" onclick="closeModal('confirmModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <p style="color:var(--text2);font-size:14px;margin-bottom:20px" id="confirmMsg"></p>
+    <div class="modal-actions">
+      <button class="btn-sm outline" onclick="closeModal('confirmModal')">Cancel</button>
+      <button class="btn-sm primary" id="confirmBtn" onclick="doConfirm()"><i class="fas fa-check"></i> Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/student.js"></script>
+</body>
+</html>

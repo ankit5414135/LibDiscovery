@@ -1,0 +1,7 @@
+RES001|B003|S002|Priya Singh|The C++ Programming Language|2024-03-09|1
+RES002|B003|S004|Anjali Gupta|The C++ Programming Language|2024-03-10|2
+RES003|B006|S003|Arjun Verma|Clean Code|2024-03-07|1
+RES004|B009|S001|Rahul Sharma|Database System Concepts|2024-03-11|1
+RES005|B013|S003|Arjun Verma|Graph Theory with Applications|2024-03-06|1
+RES006|B018|S004|Anjali Gupta|Compilers: Principles Techniques and Tools|2024-03-08|1
+RES007|B018|S002|Priya Singh|Compilers: Principles Techniques and Tools|2024-03-09|2

@@ -1,0 +1,6 @@
+BRW001|B003|S001|Rahul Sharma|The C++ Programming Language|2024-03-01|2024-03-15|active
+BRW002|B006|S001|Rahul Sharma|Clean Code|2024-03-05|2024-03-19|active
+BRW003|B009|S002|Priya Singh|Database System Concepts|2024-03-08|2024-03-22|active
+BRW004|B018|S003|Arjun Verma|Compilers: Principles Techniques and Tools|2024-02-25|2024-03-11|overdue
+BRW005|B006|S005|Karan Mehta|Clean Code|2024-03-10|2024-03-24|active
+BRW006|B001|S001|Rahul Sharma|Introduction to Algorithms|2024-02-01|2024-02-15|returned

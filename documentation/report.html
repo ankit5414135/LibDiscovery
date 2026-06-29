@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Documentation – LibDiscovery</title>
+    <link rel="stylesheet" href="../assets/css/common.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <style>
+      body {
+        font-family: var(--font);
+        background: var(--bg);
+        color: var(--text);
+      }
+      .doc-layout {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        min-height: 100vh;
+      }
+      .doc-sidebar {
+        background: var(--bg2);
+        border-right: 1px solid var(--border);
+        padding: 24px 0;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+      }
+      .doc-sidebar h2 {
+        padding: 0 20px 16px;
+        font-size: 15px;
+        font-weight: 700;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 12px;
+      }
+      .doc-nav-item {
+        padding: 8px 20px;
+        color: var(--text2);
+        text-decoration: none;
+        display: block;
+        font-size: 13px;
+        transition:
+          color 0.2s,
+          background 0.2s;
+        border-left: 3px solid transparent;
+      }
+      .doc-nav-item:hover,
+      .doc-nav-item.active {
+        color: var(--accent);
+        background: rgba(99, 102, 241, 0.08);
+        border-left-color: var(--accent);
+      }
+      .doc-content {
+        padding: 40px 60px;
+        max-width: 860px;
+      }
+      .doc-section {
+        margin-bottom: 48px;
+        scroll-margin-top: 24px;
+      }
+      .doc-section h2 {
+        font-size: 26px;
+        font-weight: 700;
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      .doc-section h3 {
+        font-size: 18px;
+        font-weight: 600;
+        margin: 24px 0 10px;
+        color: var(--accent);
+      }
+      .doc-section p {
+        color: var(--text2);
+        line-height: 1.8;
+        margin-bottom: 12px;
+      }
+      .doc-section ul,
+      .doc-section ol {
+        color: var(--text2);
+        line-height: 1.9;
+        padding-left: 22px;
+      }
+      .code-block {
+        background: var(--bg3);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 18px;
+        font-family: var(--mono);
+        font-size: 12.5px;
+        line-height: 1.8;
+        color: #a8b4c8;
+        overflow-x: auto;
+        margin: 14px 0;
+      }
+      .kw {
+        color: #c792ea;
+      }
+      .cn {
+        color: #82aaff;
+      }
+      .cm {
+        color: #637777;
+        font-style: italic;
+      }
+      .str {
+        color: #c3e88d;
+      }
+      .ds-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+      }
+      .ds-table th {
+        background: var(--bg3);
+        padding: 10px 14px;
+        text-align: left;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--text3);
+      }
+      .ds-table td {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--border);
+        font-size: 13px;
+        color: var(--text2);
+      }
+      .ds-table tr:last-child td {
+        border-bottom: none;
+      }
+      .highlight {
+        background: rgba(99, 102, 241, 0.1);
+        border: 1px solid rgba(99, 102, 241, 0.2);
+        border-radius: 8px;
+        padding: 14px 18px;
+        margin: 14px 0;
+      }
+      .highlight strong {
+        color: var(--accent);
+      }
+      .badge-sm {
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-family: var(--mono);
+      }
+      .badge-sm.o1 {
+        background: rgba(16, 185, 129, 0.15);
+        color: var(--green);
+      }
+      .badge-sm.ologn {
+        background: rgba(99, 102, 241, 0.15);
+        color: var(--accent);
+      }
+      .badge-sm.on {
+        background: rgba(245, 158, 11, 0.15);
+        color: var(--yellow);
+      }
+      .badge-sm.ove {
+        background: rgba(6, 182, 212, 0.15);
+        color: var(--accent3);
+      }
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--text2);
+        text-decoration: none;
+        font-size: 13px;
+        margin-bottom: 24px;
+        padding: 8px 14px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        transition:
+          color 0.2s,
+          border-color 0.2s;
+      }
+      .back-btn:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+      @media (max-width: 768px) {
+        .doc-layout {
+          grid-template-columns: 1fr;
+        }
+        .doc-sidebar {
+          display: none;
+        }
+        .doc-content {
+          padding: 24px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body class="dark-mode" id="body">
+    <div class="doc-layout">
+      <!-- Sidebar -->
+      <aside class="doc-sidebar">
+        <h2>
+          <i class="fas fa-book-open" style="color: var(--accent)"></i>
+          Documentation
+        </h2>
+        <a class="doc-nav-item active" href="#abstract">Abstract</a>
+        <a class="doc-nav-item" href="#intro">Introduction</a>
+        <a class="doc-nav-item" href="#objectives">Objectives</a>
+        <a class="doc-nav-item" href="#problem">Problem Statement</a>
+        <a class="doc-nav-item" href="#modules">Modules</a>
+        <a class="doc-nav-item" href="#ds-mapping">Data Structures Mapping</a>
+        <a class="doc-nav-item" href="#algorithms">Algorithms</a>
+        <a class="doc-nav-item" href="#classes">Class Diagram</a>
+        <a class="doc-nav-item" href="#flowchart">Flowcharts</a>
+        <a class="doc-nav-item" href="#usecase">Use Case Diagram</a>
+        <a class="doc-nav-item" href="#file-handling">File Handling</a>
+        <a class="doc-nav-item" href="#complexity">Complexity Analysis</a>
+        <a class="doc-nav-item" href="#future">Future Scope</a>
+        <a class="doc-nav-item" href="#conclusion">Conclusion</a>
+      </aside>
+
+      <!-- Content -->
+      <div class="doc-content">
+        <a href="../index.html" class="back-btn"
+          ><i class="fas fa-arrow-left"></i> Back to Home</a
+        >
+
+        <!-- Abstract -->
+        <section class="doc-section" id="abstract">
+          <h2>Abstract</h2>
+          <p>
+            LibDiscovery is a Library Management and Academic Search System
+            developed as a B.Tech 4th Semester Data Structures project. The
+            system enables students to search, borrow, reserve, and receive
+            topic-based recommendations for academic books, while administrators
+            can manage the full library inventory.
+          </p>
+          <p>
+            The system demonstrates eight core data structures: Arrays, Linked
+            Lists, Stacks, Queues, Hash Maps, Binary Search Trees, Graphs, and
+            Min Heaps — each solving a specific real-world problem within the
+            application. The recommendation engine uses Graph traversal (BFS) on
+            a topic knowledge graph, avoiding AI or external APIs entirely.
+          </p>
+          <p>
+            The backend is implemented in C++ using Object-Oriented Programming,
+            STL containers, and file-based persistence (no database). The
+            frontend is built with HTML, CSS, and JavaScript, providing a modern
+            dark-themed UI with role-based access for Admin and Student.
+          </p>
+        </section>
+
+        <!-- Introduction -->
+        <section class="doc-section" id="intro">
+          <h2>Introduction</h2>
+          <p>
+            Traditional library management systems rely on databases and complex
+            middleware. This project demonstrates how the same functionality can
+            be achieved using fundamental Data Structures, making every design
+            decision transparent and explainable.
+          </p>
+          <p>
+            Each data structure in LibDiscovery was chosen for a specific reason
+            — the search history uses a Stack because the most recent search is
+            the most relevant; reservations use a Queue because FIFO order is
+            fair; recommendations use a Graph because topic relationships form a
+            natural network.
+          </p>
+          <div class="highlight">
+            <strong>Key Insight:</strong> Every feature in this system is a
+            direct application of a Data Structure concept taught in DS courses
+            — no "black box" libraries or AI.
+          </div>
+        </section>
+
+        <!-- Objectives -->
+        <section class="doc-section" id="objectives">
+          <h2>Objectives</h2>
+          <ul>
+            <li>
+              Implement and demonstrate 8 data structures in a real application
+              context
+            </li>
+            <li>Build a role-based library system (Admin + Student)</li>
+            <li>
+              Implement a topic recommendation engine using Graph BFS without AI
+            </li>
+            <li>
+              Use file I/O (.txt files) for persistent data storage without a
+              database
+            </li>
+            <li>
+              Create a modern, responsive UI using only HTML, CSS, and
+              JavaScript
+            </li>
+            <li>
+              Apply OOP principles: encapsulation, inheritance, and abstraction
+              in C++
+            </li>
+            <li>Demonstrate complexity analysis for every major operation</li>
+          </ul>
+        </section>
+
+        <!-- Problem Statement -->
+        <section class="doc-section" id="problem">
+          <h2>Problem Statement</h2>
+          <p>Students in academic institutions face challenges in:</p>
+          <ul>
+            <li>Efficiently searching a large catalogue of books</li>
+            <li>Discovering related books they don't know about</li>
+            <li>
+              Managing book reservations fairly when copies are unavailable
+            </li>
+            <li>Tracking borrowing history and recent searches</li>
+          </ul>
+          <p>
+            Existing systems either use complex databases or cloud APIs that
+            mask the underlying CS concepts. This project addresses all these
+            problems using pure data structures.
+          </p>
+        </section>
+
+        <!-- Modules -->
+        <section class="doc-section" id="modules">
+          <h2>System Modules</h2>
+          <h3>1. Authentication Module</h3>
+          <p>
+            Simple session-based login with two roles: Admin and Student.
+            Credentials are validated against students.txt and admin.txt. No
+            external auth library used.
+          </p>
+          <h3>2. Book Management Module (Admin)</h3>
+          <p>
+            Add, update, delete, and search books. Uses Hash Map for O(1) lookup
+            and BST for sorted display.
+          </p>
+          <h3>3. Search Module</h3>
+          <p>
+            Multi-field search (title, author, ISBN, category, year). Recent
+            searches are stored in a Stack for history/undo functionality.
+          </p>
+          <h3>4. Borrow/Return Module</h3>
+          <p>
+            Students borrow available books; returned books are tracked. Borrow
+            history is maintained as a Linked List with O(1) prepend.
+          </p>
+          <h3>5. Reservation Module</h3>
+          <p>
+            When a book is unavailable, students join a FIFO Queue. Priority is
+            maintained using a Min Heap for display purposes.
+          </p>
+          <h3>6. Recommendation Module</h3>
+          <p>
+            Topic-based recommendations using BFS traversal on a knowledge
+            graph. No AI or machine learning involved.
+          </p>
+          <h3>7. Dashboard & Reports</h3>
+          <p>
+            Admin dashboard with statistics stored in an Array. Student
+            dashboard shows personal borrowing and recommendation data.
+          </p>
+          <h3>8. File I/O Module</h3>
+          <p>
+            All data persisted to .txt files (books.txt, students.txt,
+            borrow.txt, reservation.txt, history.txt). No SQL or NoSQL database.
+          </p>
+        </section>
+
+        <!-- DS Mapping -->
+        <section class="doc-section" id="ds-mapping">
+          <h2>Data Structures Mapping</h2>
+          <table class="ds-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Data Structure</th>
+                <th>Used For</th>
+                <th>Insert</th>
+                <th>Search</th>
+                <th>Delete</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>Array</td>
+                <td>Dashboard stats storage</td>
+                <td><span class="badge-sm o1">O(1)</span></td>
+                <td><span class="badge-sm o1">O(1)</span></td>
+                <td><span class="badge-sm on">O(n)</span></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Linked List</td>
+                <td>Borrow history chain</td>
+                <td><span class="badge-sm o1">O(1)</span></td>
+                <td><span class="badge-sm on">O(n)</span></td>
+                <td><span class="badge-sm on">O(n)</span></td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>Stack</td>
+                <td>Search history, Undo</td>
+                <td><span class="badge-sm o1">O(1)</span></td>
+                <td><span class="badge-sm o1">O(1)</span></td>
+                <td><span class="badge-sm o1">O(1)</span></td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>Queue</td>
+                <td>Reservation waiting list</td>
+                <td><span class="badge-sm o1">O(1)</span></td>
+                <td><span class="badge-sm o1">O(1)</span></td>
+                <td><span class="badge-sm o1">O(1)</span></td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>Hash Map</td>
+                <td>Book/Student lookup</td>
+                <td><span class="badge-sm o1">O(1)*</span></td>
+                <td><span class="badge-sm o1">O(1)*</span></td>
+                <td><span class="badge-sm o1">O(1)*</span></td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td>BST</td>
+                <td>Sorted search by Book ID</td>
+                <td><span class="badge-sm ologn">O(log n)</span></td>
+                <td><span class="badge-sm ologn">O(log n)</span></td>
+                <td><span class="badge-sm ologn">O(log n)</span></td>
+              </tr>
+              <tr>
+                <td>7</td>
+                <td>Graph (Adj. List)</td>
+                <td>Topic recommendations</td>
+                <td><span class="badge-sm o1">O(1)</span></td>
+                <td><span class="badge-sm ove">O(V+E)</span></td>
+                <td><span class="badge-sm on">O(n)</span></td>
+              </tr>
+              <tr>
+                <td>8</td>
+                <td>Min Heap</td>
+                <td>Priority reservations</td>
+                <td><span class="badge-sm ologn">O(log n)</span></td>
+                <td><span class="badge-sm o1">O(1)</span></td>
+                <td><span class="badge-sm ologn">O(log n)</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="font-size: 12px; color: var(--text3)">
+            * Average case; worst case O(n) due to hash collisions
+          </p>
+        </section>
+
+        <!-- Algorithms -->
+        <section class="doc-section" id="algorithms">
+          <h2>Algorithms Used</h2>
+          <h3>BFS for Recommendation (Graph)</h3>
+          <div class="code-block">
+            <span class="cm">// BFS traversal on topic knowledge graph</span>
+            <span class="cm">// Time: O(V+E) | Space: O(V)</span>
+            vector&lt;string&gt; <span class="cn">BFS</span>(<span class="kw"
+              >string</span
+            >
+            source, <span class="kw">int</span> maxDepth = 2) { map&lt;string,
+            bool&gt; visited; map&lt;string, int&gt; depth; queue&lt;string&gt;
+            q;
+            <span class="cm">// Queue DS used internally</span>
+            vector&lt;string&gt; result; q.push(source); visited[source] =
+            <span class="kw">true</span>; depth[source] = 0;
+
+            <span class="kw">while</span> (!q.empty()) { string curr =
+            q.front(); q.pop(); <span class="kw">if</span> (depth[curr] &gt; 0)
+            result.push_back(curr);
+
+            <span class="kw">if</span> (depth[curr] &lt; maxDepth) {
+            <span class="kw">for</span> (string nb : adj[curr]) {
+            <span class="kw">if</span> (!visited[nb]) { visited[nb] =
+            <span class="kw">true</span>; depth[nb] = depth[curr] + 1;
+            q.push(nb); } } } } <span class="kw">return</span> result; }
+          </div>
+
+          <h3>Min Heap Heapify</h3>
+          <div class="code-block">
+            <span class="cm">// O(log n) heapify after insert</span>
+            <span class="kw">void</span> heapifyUp(<span class="kw">int</span>
+            i) { <span class="kw">while</span> (i &gt; 0) {
+            <span class="kw">int</span> parent = (i - 1) / 2;
+            <span class="kw">if</span> (heap[parent].priority &lt;=
+            heap[i].priority) <span class="kw">break</span>; swap(heap[parent],
+            heap[i]); i = parent; } }
+          </div>
+
+          <h3>BST Search</h3>
+          <div class="code-block">
+            <span class="cm">// O(log n) average case search by Book ID</span>
+            BSTNode* search(BSTNode* node, string id) {
+            <span class="kw">if</span> (!node || node-&gt;book.id == id)
+            <span class="kw">return</span> node; <span class="kw">if</span> (id
+            &lt; node-&gt;book.id)
+            <span class="kw">return</span> search(node-&gt;left, id);
+            <span class="kw">return</span> search(node-&gt;right, id); }
+          </div>
+        </section>
+
+        <!-- Class Diagram -->
+        <section class="doc-section" id="classes">
+          <h2>Class Diagram</h2>
+          <div class="code-block">
+            ┌─────────────────────────────────────────────────────────┐ │
+            Library │ │ - bookMap: BookHashMap │ │ - bookBST: BookBST │ │ -
+            searchStack: SearchStack │ │ - resQueue: ReservationQueue │ │ -
+            history: BorrowHistoryList │ │ - resHeap: ReservationHeap │ │ -
+            graph: RecommendationGraph │ │ - stats: StatsArray │ │ +
+            borrowBook(bookId, studentId) │ │ + returnBook(bookId, studentId) │
+            │ + reserveBook(bookId, studentId) │ │ + searchBooks(query, field) │
+            │ + getRecommendations(topic) │
+            └─────────────────────────────────────────────────────────┘
+            ┌──────────────┐ ┌──────────────┐ ┌───────────────────┐ │ Book │ │
+            Student │ │ BorrowRecord │ │ - id │ │ - id │ │ - id │ │ - title │ │
+            - username │ │ - bookId │ │ - author │ │ - password │ │ - studentId
+            │ │ - isbn │ │ - name │ │ - borrowDate │ │ - category │ │ - email │
+            │ - dueDate │ │ - year │ │ - roll │ │ - status │ │ - copies │ │ -
+            branch │ └───────────────────┘ │ - available │ │ - semester │ │
+            +serialize() │ │ +serialize() │ ┌───────────────────┐ │ +deserialize
+            │ │ +deserialize │ │ Reservation │ └──────────────┘ └──────────────┘
+            │ - id │ │ - bookId │ ┌──────────────────────────────────┐│ -
+            studentId │ │ FileHandler ││ - priority │ │ + loadBooks() ││ -
+            reservedDate │ │ + saveBooks() │└───────────────────┘ │ +
+            loadStudents() │ │ + saveBorrows() │ │ + loadReservations() │
+            └──────────────────────────────────┘
+          </div>
+        </section>
+
+        <!-- Flowchart -->
+        <section class="doc-section" id="flowchart">
+          <h2>Flowcharts</h2>
+          <h3>Book Borrow Flow</h3>
+          <div class="code-block">
+            Student Requests Book │ ▼ Hash Map Lookup (O(1)) │ ┌────┴────┐ Book
+            Found? ──No──► Show "Not Found" │ Yes ▼ Is Available? │ ├── Yes ──►
+            Create Borrow Record │ Insert to Linked List (O(1)) │ Update
+            books.txt │ Show Success │ └── No ──► Add to Reservation Queue
+            (O(1)) Insert to Min Heap (O(log n)) Show Queue Position
+          </div>
+
+          <h3>Recommendation Flow</h3>
+          <div class="code-block">
+            Student Searches "BST" │ ▼ Find "BST" in Graph │ ▼ BFS from "BST"
+            node (O(V+E)) │ ┌────▼────────────────┐ │ Queue: [BST] │ │ Visit:
+            Trees, AVL │ │ Visit: Binary Tree │ │ Visit: Heap │
+            └─────────────────────┘ │ ▼ Match related topics to book categories
+            │ ▼ Return sorted recommended books
+          </div>
+        </section>
+
+        <!-- Use Case -->
+        <section class="doc-section" id="usecase">
+          <h2>Use Case Diagram</h2>
+          <div class="code-block">
+            ┌──────────────────────────────────────────────┐ │ LibDiscovery
+            System │ │ │ │ ┌─────────────┐ ┌────────────────────┐ │ │ │ Student
+            │ │ Admin │ │ │ │ ───────── │ │ ────────────── │ │ │ │ Search │ │
+            Add Book │ │ │ │ Borrow │ │ Edit Book │ │ │ │ Return │ │ Delete Book
+            │ │ │ │ Reserve │ │ View All Students │ │ │ │ Cancel Res │ │ View
+            Borrows │ │ │ │ View Recs │ │ Approve Reserves │ │ │ │ Favourites │
+            │ Generate Reports │ │ │ │ View Hist │ │ Manage Categories │ │ │ │
+            View Prof │ │ View Dashboard │ │ │ └─────────────┘
+            └────────────────────┘ │ │ │
+            └──────────────────────────────────────────────┘
+          </div>
+        </section>
+
+        <!-- File Handling -->
+        <section class="doc-section" id="file-handling">
+          <h2>File Handling</h2>
+          <p>
+            All data is stored in pipe-separated plain text files. No database
+            is used — this demonstrates how real storage worked before
+            relational databases became standard.
+          </p>
+          <h3>books.txt format:</h3>
+          <div class="code-block">
+            ID|Title|Author|ISBN|Category|Year|Copies|AvailableCopies|Reserved|IsAvailable
+            B001|Introduction to Algorithms|Cormen|978-...|Data
+            Structures|2009|3|3|0|1
+          </div>
+          <h3>borrow.txt format:</h3>
+          <div class="code-block">
+            BorrowID|BookID|StudentID|StudentName|BookTitle|BorrowDate|DueDate|Status
+            BRW001|B003|S001|Rahul Sharma|The C++ Programming
+            Language|2024-03-01|2024-03-15|active
+          </div>
+          <h3>FileHandler class (C++):</h3>
+          <div class="code-block">
+            <span class="kw">static</span> vector&lt;Book&gt; loadBooks() {
+            vector&lt;Book&gt; books; ifstream file(<span class="str"
+              >"data/books.txt"</span
+            >); string line; <span class="kw">while</span> (getline(file, line))
+            books.push_back(Book::deserialize(line));
+            <span class="kw">return</span> books; }
+          </div>
+        </section>
+
+        <!-- Complexity -->
+        <section class="doc-section" id="complexity">
+          <h2>Complexity Analysis</h2>
+          <table class="ds-table">
+            <thead>
+              <tr>
+                <th>Operation</th>
+                <th>Data Structure</th>
+                <th>Time</th>
+                <th>Space</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Book ID lookup</td>
+                <td>Hash Map</td>
+                <td><span class="badge-sm o1">O(1) avg</span></td>
+                <td>O(n)</td>
+              </tr>
+              <tr>
+                <td>Sorted book search</td>
+                <td>BST</td>
+                <td><span class="badge-sm ologn">O(log n)</span></td>
+                <td>O(n)</td>
+              </tr>
+              <tr>
+                <td>Add to search history</td>
+                <td>Stack (push)</td>
+                <td><span class="badge-sm o1">O(1)</span></td>
+                <td>O(k)</td>
+              </tr>
+              <tr>
+                <td>Undo last search</td>
+                <td>Stack (pop)</td>
+                <td><span class="badge-sm o1">O(1)</span></td>
+                <td>O(1)</td>
+              </tr>
+              <tr>
+                <td>Join reservation list</td>
+                <td>Queue (enqueue)</td>
+                <td><span class="badge-sm o1">O(1)</span></td>
+                <td>O(1)</td>
+              </tr>
+              <tr>
+                <td>Serve next reservation</td>
+                <td>Queue (dequeue)</td>
+                <td><span class="badge-sm o1">O(1)</span></td>
+                <td>O(1)</td>
+              </tr>
+              <tr>
+                <td>Insert reservation (priority)</td>
+                <td>Min Heap</td>
+                <td><span class="badge-sm ologn">O(log n)</span></td>
+                <td>O(1)</td>
+              </tr>
+              <tr>
+                <td>Get highest priority</td>
+                <td>Min Heap (peek)</td>
+                <td><span class="badge-sm o1">O(1)</span></td>
+                <td>O(1)</td>
+              </tr>
+              <tr>
+                <td>Topic recommendations</td>
+                <td>Graph BFS</td>
+                <td><span class="badge-sm ove">O(V+E)</span></td>
+                <td>O(V)</td>
+              </tr>
+              <tr>
+                <td>Add borrow to history</td>
+                <td>Linked List</td>
+                <td><span class="badge-sm o1">O(1)</span></td>
+                <td>O(1)</td>
+              </tr>
+              <tr>
+                <td>Dashboard statistics</td>
+                <td>Array</td>
+                <td><span class="badge-sm o1">O(1)</span></td>
+                <td>O(k)</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Future Scope -->
+        <section class="doc-section" id="future">
+          <h2>Future Scope</h2>
+          <ul>
+            <li>
+              Implement AVL Tree for self-balancing BST to guarantee O(log n)
+              worst case
+            </li>
+            <li>
+              Add Trie data structure for prefix-based autocomplete search
+            </li>
+            <li>Implement Dijkstra's algorithm for topic similarity scoring</li>
+            <li>
+              Add a proper relational database (SQLite) while keeping the DS
+              layer
+            </li>
+            <li>REST API backend using C++ (Crow framework)</li>
+            <li>Email notifications for reservation approval</li>
+            <li>QR code-based book check-in/check-out</li>
+            <li>Mobile app using Flutter/React Native</li>
+          </ul>
+        </section>
+
+        <!-- Conclusion -->
+        <section class="doc-section" id="conclusion">
+          <h2>Conclusion</h2>
+          <p>
+            LibDiscovery successfully demonstrates how 8 fundamental Data
+            Structures can be applied to solve real-world library management
+            problems. Every design choice — from using a Stack for search
+            history to BFS for topic recommendations — is motivated by computer
+            science principles rather than arbitrary preference.
+          </p>
+          <p>
+            The project proves that a functional, production-like system can be
+            built without databases, AI, or cloud services, using only C++ OOP,
+            STL, and file I/O. The modern UI with HTML/CSS/JavaScript makes it
+            visually impressive while the C++ backend makes it academically
+            rigorous.
+          </p>
+          <p>
+            Most importantly, every data structure used in this project can be
+            explained clearly and confidently during viva — because each one
+            solves a specific problem in the simplest possible way.
+          </p>
+          <div class="highlight">
+            <strong>Key Takeaway:</strong> Data Structures are not just academic
+            theory — they are practical tools that make software faster, more
+            efficient, and more elegant.
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script>
+      // Active section tracking
+      const sections = document.querySelectorAll(".doc-section");
+      const navItems = document.querySelectorAll(".doc-nav-item");
+      window.addEventListener("scroll", () => {
+        let current = "";
+        sections.forEach((s) => {
+          if (window.scrollY >= s.offsetTop - 60) current = s.id;
+        });
+        navItems.forEach((n) => {
+          n.classList.remove("active");
+          if (n.getAttribute("href") === "#" + current)
+            n.classList.add("active");
+        });
+      });
+      navItems.forEach((n) =>
+        n.addEventListener("click", (e) => {
+          e.preventDefault();
+          const target = document.querySelector(n.getAttribute("href"));
+          if (target) target.scrollIntoView({ behavior: "smooth" });
+        }),
+      );
+    </script>
+  </body>
+</html>

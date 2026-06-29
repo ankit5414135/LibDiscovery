@@ -1,0 +1,20 @@
+B001|Introduction to Algorithms|Cormen, Leiserson, Rivest|978-0262033848|Data Structures|2009|3|3|0|1
+B002|Data Structures and Algorithms in C++|Michael Goodrich|978-0470383278|Data Structures|2011|2|2|1|1
+B003|The C++ Programming Language|Bjarne Stroustrup|978-0321563842|C++|2013|1|0|2|0
+B004|Effective C++|Scott Meyers|978-0321334879|C++|2005|2|2|0|1
+B005|Design Patterns|Gang of Four|978-0201633610|OOP|1994|2|2|1|1
+B006|Clean Code|Robert C. Martin|978-0132350884|Software Engineering|2008|1|0|3|0
+B007|Operating System Concepts|Abraham Silberschatz|978-1119800361|Operating Systems|2018|3|3|0|1
+B008|Computer Networks|Andrew Tanenbaum|978-0132126953|Networking|2011|2|2|0|1
+B009|Database System Concepts|Abraham Silberschatz|978-0078022159|Database|2019|2|0|2|0
+B010|Artificial Intelligence: A Modern Approach|Stuart Russell|978-0134610993|AI/ML|2020|2|2|1|1
+B011|Computer Organization and Design|David Patterson|978-0128017333|Computer Architecture|2017|1|1|0|1
+B012|Discrete Mathematics|Kenneth Rosen|978-0073383095|Mathematics|2018|3|3|0|1
+B013|Graph Theory with Applications|J.A. Bondy|978-0444194510|Mathematics|1976|1|0|1|0
+B014|Algorithm Design|Jon Kleinberg|978-0321295354|Data Structures|2005|2|2|0|1
+B015|The Pragmatic Programmer|David Thomas|978-0135957059|Software Engineering|2019|1|1|0|1
+B016|Head First Design Patterns|Eric Freeman|978-0596007126|OOP|2004|2|2|0|1
+B017|Linear Algebra Done Right|Sheldon Axler|978-3319110790|Mathematics|2015|2|2|0|1
+B018|Compilers: Principles Techniques and Tools|Alfred Aho|978-0321486813|Compilers|2006|1|0|2|0
+B019|Software Engineering|Ian Sommerville|978-0133943030|Software Engineering|2015|2|2|0|1
+B020|Probability and Statistics for Engineers|Walpole|978-0321629111|Mathematics|2012|3|3|0|1

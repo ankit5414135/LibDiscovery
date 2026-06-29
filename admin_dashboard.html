@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard – LibDiscovery</title>
+  <link rel="stylesheet" href="assets/css/common.css"/>
+  <link rel="stylesheet" href="assets/css/dashboard.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="dark-mode" id="body">
+
+<div class="dashboard-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-icon"><i class="fas fa-book-open"></i></div>
+      <span>LibDiscovery</span>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar" id="avatarInitial">A</div>
+      <div class="user-info">
+        <div class="user-name" id="sidebarName">Admin User</div>
+        <div class="user-role">Administrator</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a class="sidebar-link active" onclick="showSection('dashboard')"><i class="fas fa-chart-pie"></i> Dashboard</a>
+      <a class="sidebar-link" onclick="showSection('books')"><i class="fas fa-book"></i> Manage Books</a>
+      <a class="sidebar-link" onclick="showSection('students')"><i class="fas fa-users"></i> Students <span class="sidebar-badge" id="studentBadge">5</span></a>
+      <a class="sidebar-link" onclick="showSection('borrows')"><i class="fas fa-exchange-alt"></i> Borrows</a>
+      <a class="sidebar-link" onclick="showSection('reservations')"><i class="fas fa-clock"></i> Reservations</a>
+      <div class="nav-section-label">Tools</div>
+      <a class="sidebar-link" onclick="showSection('search')"><i class="fas fa-search"></i> Book Search</a>
+      <a class="sidebar-link" onclick="showSection('popular')"><i class="fas fa-fire"></i> Popular Books</a>
+      <a class="sidebar-link" onclick="showSection('report')"><i class="fas fa-file-chart-bar"></i> Reports</a>
+      <div class="nav-section-label">Settings</div>
+      <a class="sidebar-link" onclick="showSection('categories')"><i class="fas fa-tags"></i> Categories</a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="sidebar-action-btn" onclick="toggleTheme()"><i class="fas fa-moon" id="themeIcon"></i></button>
+      <button class="sidebar-action-btn logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="topbar-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+        <div class="page-title" id="pageTitle">Dashboard</div>
+      </div>
+      <div class="topbar-right">
+        <div class="ds-chip"><i class="fas fa-code"></i> Hash Map: O(1) lookup</div>
+        <div class="topbar-btn notif-badge" title="Notifications"><i class="fas fa-bell"></i></div>
+        <div class="topbar-btn" onclick="logout()" title="Logout"><i class="fas fa-sign-out-alt"></i></div>
+      </div>
+    </header>
+
+    <div class="page-body" id="pageBody">
+      <!-- Sections injected by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ADD/EDIT BOOK MODAL -->
+<div class="modal-overlay hidden" id="bookModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modalTitle">Add Book</h3>
+      <button class="modal-close" onclick="closeModal('bookModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-form">
+      <input type="hidden" id="editBookId"/>
+      <div class="form-row">
+        <div>
+          <label>Book Title *</label>
+          <input type="text" id="bookTitle" placeholder="Enter book title"/>
+        </div>
+        <div>
+          <label>Author *</label>
+          <input type="text" id="bookAuthor" placeholder="Author name"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div>
+          <label>ISBN</label>
+          <input type="text" id="bookISBN" placeholder="978-..."/>
+        </div>
+        <div>
+          <label>Year</label>
+          <input type="number" id="bookYear" placeholder="2024" min="1900" max="2030"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div>
+          <label>Category</label>
+          <select id="bookCategory">
+            <option>Data Structures</option><option>C++</option><option>OOP</option>
+            <option>Algorithms</option><option>Operating Systems</option>
+            <option>Database</option><option>Networking</option><option>AI/ML</option>
+            <option>Mathematics</option><option>Software Engineering</option>
+            <option>Computer Architecture</option><option>Compilers</option>
+          </select>
+        </div>
+        <div>
+          <label>Copies</label>
+          <input type="number" id="bookCopies" placeholder="1" min="1" max="20"/>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-sm outline" onclick="closeModal('bookModal')">Cancel</button>
+        <button class="btn-sm primary" onclick="saveBook()"><i class="fas fa-save"></i> Save Book</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DELETE CONFIRM MODAL -->
+<div class="modal-overlay hidden" id="deleteModal">
+  <div class="modal" style="max-width:400px">
+    <div class="modal-header">
+      <h3>Confirm Delete</h3>
+      <button class="modal-close" onclick="closeModal('deleteModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <p style="color:var(--text2);font-size:14px;margin-bottom:20px;">Are you sure you want to delete "<strong id="deleteBookTitle"></strong>"? This action cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn-sm outline" onclick="closeModal('deleteModal')">Cancel</button>
+      <button class="btn-sm danger" onclick="confirmDelete()"><i class="fas fa-trash"></i> Delete</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+S001|student1|pass123|Rahul Sharma|rahul@college.edu|21CS001|CSE|4
+S002|student2|pass456|Priya Singh|priya@college.edu|21CS002|CSE|4
+S003|student3|pass789|Arjun Verma|arjun@college.edu|21CS003|CSE|4
+S004|student4|pass000|Anjali Gupta|anjali@college.edu|21CS004|CSE|4
+S005|student5|pass111|Karan Mehta|karan@college.edu|21CS005|CSE|4

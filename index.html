@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LibDiscovery – Academic Search & Recommendation Engine</title>
+  <link rel="stylesheet" href="assets/css/landing.css"/>
+  <link rel="stylesheet" href="assets/css/common.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="dark-mode" id="body">
+
+<!-- SPLASH SCREEN -->
+<div id="splash" class="splash">
+  <div class="splash-inner">
+    <div class="splash-logo">
+      <i class="fas fa-book-open"></i>
+    </div>
+    <div class="splash-title">LibDiscovery</div>
+    <div class="splash-sub">Integrated Academic Search & Recommendation Engine</div>
+    <div class="splash-bar"><div class="splash-fill" id="splashFill"></div></div>
+    <div class="splash-percent" id="splashPercent">0%</div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-brand">
+    <i class="fas fa-book-open"></i>
+    <span>LibDiscovery</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#ds-section">Data Structures</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="login.html" class="btn-nav">Login</a></li>
+  </ul>
+  <div class="nav-toggle">
+    <button class="theme-btn" onclick="toggleTheme()" title="Toggle Theme">
+      <i class="fas fa-moon" id="themeIcon"></i>
+    </button>
+    <button class="hamburger" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="grid-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fas fa-graduation-cap"></i> B.Tech 4th Semester – Data Structures Project</div>
+    <h1 class="hero-title">
+      Discover. Search.<br/>
+      <span class="gradient-text">Recommend.</span>
+    </h1>
+    <p class="hero-desc">
+      A complete library management and academic search system powered by core data structures —
+      BST, Graph, Stack, Queue, Heap and more. Built with C++ OOP, File I/O, HTML, CSS & JavaScript.
+    </p>
+    <div class="hero-actions">
+      <a href="login.html" class="btn-primary"><i class="fas fa-sign-in-alt"></i> Get Started</a>
+      <a href="documentation/report.html" class="btn-outline"><i class="fas fa-file-alt"></i> View Docs</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><span class="hnum" data-target="8">0</span><span class="hlabel">Data Structures</span></div>
+      <div class="hstat"><span class="hnum" data-target="200">0</span><span class="hlabel">Sample Books</span></div>
+      <div class="hstat"><span class="hnum" data-target="50">0</span><span class="hlabel">Students</span></div>
+      <div class="hstat"><span class="hnum" data-target="12">0</span><span class="hlabel">Modules</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="code-card">
+      <div class="code-header"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="code-file">recommendation.cpp</span></div>
+      <pre class="code-body"><span class="kw">class</span> <span class="cn">RecommendationGraph</span> {
+  <span class="kw">private</span>:
+    map&lt;string, vector&lt;string&gt;&gt; adj;
+  <span class="kw">public</span>:
+    <span class="fn">void</span> addEdge(string a, string b) {
+      adj[a].push_back(b);
+      adj[b].push_back(a);
+    }
+    vector&lt;string&gt; BFS(string src) {
+      queue&lt;string&gt; q;
+      set&lt;string&gt; visited;
+      q.push(src); visited.insert(src);
+      <span class="kw">while</span>(!q.empty()) {
+        string node = q.front(); q.pop();
+        <span class="kw">for</span>(auto&amp; nb : adj[node])
+          <span class="kw">if</span>(!visited.count(nb)) {
+            visited.insert(nb);
+            q.push(nb);
+          }
+      }
+    }
+};</pre>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="section-header">
+    <div class="section-eyebrow">What it does</div>
+    <h2 class="section-title">Core Features</h2>
+  </div>
+  <div class="features-grid">
+    <div class="feat-card" data-aos="fade-up">
+      <div class="feat-icon"><i class="fas fa-search"></i></div>
+      <h3>Smart Search</h3>
+      <p>Search by book name, author, ISBN, category, or year using Binary Search Tree for O(log n) lookup.</p>
+      <div class="feat-ds">BST · O(log n)</div>
+    </div>
+    <div class="feat-card" data-aos="fade-up" data-delay="100">
+      <div class="feat-icon"><i class="fas fa-project-diagram"></i></div>
+      <h3>Graph Recommendations</h3>
+      <p>Topic-based recommendations using BFS traversal on a knowledge graph. No AI — just data structures.</p>
+      <div class="feat-ds">Graph BFS · O(V+E)</div>
+    </div>
+    <div class="feat-card" data-aos="fade-up" data-delay="200">
+      <div class="feat-icon"><i class="fas fa-clock"></i></div>
+      <h3>Reservation Queue</h3>
+      <p>Fair book reservation using FIFO Queue. Students wait in order — highest priority served first.</p>
+      <div class="feat-ds">Queue · O(1)</div>
+    </div>
+    <div class="feat-card" data-aos="fade-up" data-delay="300">
+      <div class="feat-icon"><i class="fas fa-history"></i></div>
+      <h3>Search History Stack</h3>
+      <p>Recent searches stored in a Stack. Undo last action with O(1) pop operation.</p>
+      <div class="feat-ds">Stack · O(1)</div>
+    </div>
+    <div class="feat-card" data-aos="fade-up" data-delay="400">
+      <div class="feat-icon"><i class="fas fa-bolt"></i></div>
+      <h3>Hash Map Lookup</h3>
+      <p>Instant Book ID and Student ID lookup using Hash Table. Average case O(1) access time.</p>
+      <div class="feat-ds">Hash Map · O(1)</div>
+    </div>
+    <div class="feat-card" data-aos="fade-up" data-delay="500">
+      <div class="feat-icon"><i class="fas fa-sort-amount-up"></i></div>
+      <h3>Priority Reservations</h3>
+      <p>Min Heap displays books with highest priority reservations. Fair and efficient ordering.</p>
+      <div class="feat-ds">Min Heap · O(log n)</div>
+    </div>
+  </div>
+</section>
+
+<!-- DATA STRUCTURES -->
+<section class="ds-section" id="ds-section">
+  <div class="section-header">
+    <div class="section-eyebrow">Under the hood</div>
+    <h2 class="section-title">Data Structures Used</h2>
+    <p class="section-sub">Each DS solves a real problem in this system</p>
+  </div>
+  <div class="ds-grid">
+    <div class="ds-item">
+      <div class="ds-num">01</div>
+      <div class="ds-name">Array</div>
+      <div class="ds-use">Dashboard statistics storage</div>
+      <div class="ds-complexity"><span>Access: O(1)</span></div>
+    </div>
+    <div class="ds-item">
+      <div class="ds-num">02</div>
+      <div class="ds-name">Linked List</div>
+      <div class="ds-use">Borrow history chain</div>
+      <div class="ds-complexity"><span>Insert: O(1)</span></div>
+    </div>
+    <div class="ds-item">
+      <div class="ds-num">03</div>
+      <div class="ds-name">Stack</div>
+      <div class="ds-use">Recent search history · Undo</div>
+      <div class="ds-complexity"><span>Push/Pop: O(1)</span></div>
+    </div>
+    <div class="ds-item">
+      <div class="ds-num">04</div>
+      <div class="ds-name">Queue</div>
+      <div class="ds-use">Book reservation waiting list</div>
+      <div class="ds-complexity"><span>Enqueue/Dequeue: O(1)</span></div>
+    </div>
+    <div class="ds-item">
+      <div class="ds-num">05</div>
+      <div class="ds-name">Hash Map</div>
+      <div class="ds-use">Fast book & student lookup</div>
+      <div class="ds-complexity"><span>Avg: O(1)</span></div>
+    </div>
+    <div class="ds-item">
+      <div class="ds-num">06</div>
+      <div class="ds-name">BST</div>
+      <div class="ds-use">Sorted book search by ID</div>
+      <div class="ds-complexity"><span>Search: O(log n)</span></div>
+    </div>
+    <div class="ds-item">
+      <div class="ds-num">07</div>
+      <div class="ds-name">Graph</div>
+      <div class="ds-use">Topic recommendation engine</div>
+      <div class="ds-complexity"><span>BFS: O(V+E)</span></div>
+    </div>
+    <div class="ds-item">
+      <div class="ds-num">08</div>
+      <div class="ds-name">Min Heap</div>
+      <div class="ds-use">Priority reservation display</div>
+      <div class="ds-complexity"><span>Extract: O(log n)</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- RECOMMENDATION VISUAL -->
+<section class="rec-section" id="about">
+  <div class="section-header">
+    <div class="section-eyebrow">How it works</div>
+    <h2 class="section-title">Graph-Based Recommendations</h2>
+    <p class="section-sub">BFS traversal on a topic knowledge graph — no AI, just CS fundamentals</p>
+  </div>
+  <div class="rec-demo">
+    <div class="rec-graph">
+      <div class="graph-center">
+        <div class="gnode root">Data Structures</div>
+      </div>
+      <div class="graph-row">
+        <div class="gnode branch" style="--d:0">Arrays</div>
+        <div class="gnode branch highlight" style="--d:1">Trees</div>
+        <div class="gnode branch" style="--d:2">Graphs</div>
+        <div class="gnode branch" style="--d:3">Sorting</div>
+      </div>
+      <div class="graph-row leaf-row">
+        <div class="gnode leaf" style="--d:0">Stack</div>
+        <div class="gnode leaf highlight" style="--d:1">BST</div>
+        <div class="gnode leaf highlight" style="--d:2">AVL</div>
+        <div class="gnode leaf" style="--d:3">Heap</div>
+        <div class="gnode leaf" style="--d:4">BFS</div>
+      </div>
+    </div>
+    <div class="rec-explain">
+      <div class="rec-step">
+        <div class="step-num">1</div>
+        <div>Student searches for <strong>"BST"</strong></div>
+      </div>
+      <div class="rec-step">
+        <div class="step-num">2</div>
+        <div>System finds BST in graph, runs <strong>BFS from BST node</strong></div>
+      </div>
+      <div class="rec-step">
+        <div class="step-num">3</div>
+        <div>BFS visits neighbors: <strong>Trees → AVL → Heap → Binary Tree</strong></div>
+      </div>
+      <div class="rec-step">
+        <div class="step-num">4</div>
+        <div>Returns recommended books matching those <strong>related topics</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section">
+  <div class="about-card">
+    <div class="about-left">
+      <div class="section-eyebrow">About Project</div>
+      <h2>LibDiscovery</h2>
+      <p>A B.Tech 4th Semester Data Structures project demonstrating real-world application of core CS concepts. The system manages books, students, borrowing, reservations, and recommendations — all using data structures taught in DS courses.</p>
+      <div class="tech-tags">
+        <span>C++17</span><span>OOP</span><span>STL</span><span>File I/O</span><span>HTML5</span><span>CSS3</span><span>JavaScript</span>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="info-row"><i class="fas fa-university"></i><span>B.Tech Computer Science – 4th Semester</span></div>
+      <div class="info-row"><i class="fas fa-book"></i><span>Subject: Data Structures &amp; Algorithms</span></div>
+      <div class="info-row"><i class="fas fa-code"></i><span>Language: C++ with STL</span></div>
+      <div class="info-row"><i class="fas fa-database"></i><span>Storage: Text File I/O (no database)</span></div>
+      <div class="info-row"><i class="fas fa-laptop-code"></i><span>Frontend: HTML + CSS + JavaScript</span></div>
+      <div class="info-row"><i class="fas fa-sitemap"></i><span>DS Used: 8 different structures</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <i class="fas fa-book-open"></i>
+      <span>LibDiscovery</span>
+    </div>
+    <p>Integrated Academic Search &amp; Recommendation Engine</p>
+  </div>
+  <div class="footer-links">
+    <a href="login.html">Login</a>
+    <a href="admin_dashboard.html">Admin</a>
+    <a href="student_dashboard.html">Student</a>
+    <a href="documentation/report.html">Documentation</a>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2024 LibDiscovery – B.Tech 4th Semester Data Structures Project</p>
+  </div>
+</footer>
+
+<script src="assets/js/landing.js"></script>
+</body>
+</html>
